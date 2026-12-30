@@ -1,0 +1,28 @@
+[tools]
+rust = "latest"
+cargo-dist = "latest"
+
+[tasks.build]
+run = "cargo build --release"
+description = "Build release binary"
+depends = ["test"]
+
+[tasks.dev]
+run = "cargo build"
+description = "Build debug binary"
+
+[tasks.test]
+run = "cargo test"
+description = "Run tests"
+
+[tasks.format]
+alias = "fmt"
+run = "cargo fmt"
+description = "Auto-format code"
+
+[tasks.lint]
+run = "cargo clippy -- -D warnings && cargo fmt --check"
+description = "Check formatting + lint"
+
+[tasks.bench]
+run = "cargo test --release --test stdio bench_reads -- --ignored --nocapture"
