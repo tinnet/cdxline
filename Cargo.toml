@@ -7,7 +7,7 @@ description = "A native MCP status line for Codex CLI"
 repository = "https://github.com/tinnet/cdxline"
 
 [dependencies]
-git2 = { version = "0.20", default-features = false, features = ["vendored-libgit2"] }
+git2 = { version = "0.22", default-features = false, features = ["vendored-libgit2"] }
 serde_json = "1"
 
 [profile.release]
